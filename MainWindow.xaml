@@ -1,0 +1,51 @@
+<Window x:Class="Meower.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Meower"
+        Icon="Assets/background.ico"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Left="0"
+        Top="0"
+        Width="{DynamicResource {x:Static SystemParameters.PrimaryScreenWidthKey}}"
+        Height="{DynamicResource {x:Static SystemParameters.PrimaryScreenHeightKey}}"
+        Background="Black"
+        UseLayoutRounding="True">
+    <Grid ClipToBounds="True">
+        <Grid.Background>
+            <ImageBrush ImageSource="Assets/background.png"
+                        Stretch="UniformToFill" />
+        </Grid.Background>
+
+        <Border HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Width="340"
+                Margin="16,16,16,28"
+                Padding="18,14,18,16"
+                Background="#EF141A2D"
+                BorderBrush="#667E92C2"
+                BorderThickness="1"
+                CornerRadius="12">
+            <StackPanel>
+                <TextBlock x:Name="CloseHint"
+                           Text="for close write close and press enter"
+                           Foreground="#FFF2F5FF"
+                           FontSize="15"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap" />
+                <TextBox x:Name="CommandBox"
+                         Margin="0,10,0,0"
+                         MinHeight="38"
+                         Padding="9,5"
+                         FontSize="16"
+                         Background="#FFF2F5FF"
+                         Foreground="#FF151A2D"
+                         BorderBrush="#FF7E92C2"
+                         BorderThickness="1"
+                         VerticalContentAlignment="Center"
+                         AutomationProperties.LabeledBy="{Binding ElementName=CloseHint}"
+                         PreviewKeyDown="CommandBox_PreviewKeyDown" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
